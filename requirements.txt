@@ -1,0 +1,13 @@
+# Dependencias Python para los módulos de l10n-dominicana
+# (Odoo ya incluye: requests, lxml, Pillow, psycopg2, werkzeug, num2words)
+
+# l10n_do_accounting
+pandas
+python-stdnum
+
+# l10n_do_currency_rate_live (requiere tesseract-ocr instalado a nivel OS)
+pypdfium2
+pytesseract
+
+# l10n_do_fiscal_reports
+pycountry

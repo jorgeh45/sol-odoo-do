@@ -1,0 +1,24 @@
+[submodule "addons/l10n-dominicana"]
+	path = addons/l10n-dominicana
+	url = https://github.com/jorgeh45/l10n-dominicana.git
+	branch = 18.0
+
+[submodule "addons/custom"]
+	path = addons/custom
+	url = https://github.com/jorgeh45/custom_sol.git
+	branch = main
+
+[submodule "addons/oca-web"]
+	path = addons/oca-web
+	url = https://github.com/OCA/web.git
+	branch = 18.0
+
+[submodule "addons/oca-server-tools"]
+	path = addons/oca-server-tools
+	url = https://github.com/OCA/server-tools.git
+	branch = 18.0
+
+[submodule "addons/muk-web"]
+	path = addons/muk-web
+	url = https://github.com/jorgeh45/odoo-modules.git
+	branch = 18.0

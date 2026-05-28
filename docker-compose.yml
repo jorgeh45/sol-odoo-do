@@ -1,0 +1,67 @@
+services:
+
+  db:
+    image: postgres:16
+    container_name: odoo18_do_db
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - ./pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  dgii-api:
+    build: ./services/dgii-api
+    container_name: odoo18_dgii_api
+    environment:
+      # URL del archivo RNC publicado por la DGII
+      DGII_RNC_URL: ${DGII_RNC_URL:-https://dgii.gov.do/app/WebApps/Consultas/RNC/DGII_RNC.zip}
+      DB_PATH: /data/dgii_rnc.db
+      DOWNLOAD_TIMEOUT: "120"
+      SEARCH_LIMIT: "20"
+    volumes:
+      - dgii_data:/data
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8080/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  odoo:
+    build: .
+    container_name: odoo18_do_web
+    depends_on:
+      db:
+        condition: service_healthy
+      dgii-api:
+        condition: service_started
+    environment:
+      HOST: db
+      PORT: 5432
+      USER: odoo
+      PASSWORD: ${POSTGRES_PASSWORD}
+      # URL interna Docker para que Odoo alcance la API DGII
+      DGII_API_URL: http://dgii-api:8080/api
+    volumes:
+      - odoo_data:/var/lib/odoo
+      - ./config/odoo.conf:/etc/odoo/odoo.conf:ro
+      - ./addons:/mnt/extra-addons
+    ports:
+      - "8069:8069"
+    restart: unless-stopped
+
+volumes:
+  odoo_data:
+  dgii_data:
