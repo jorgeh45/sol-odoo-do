@@ -1,0 +1,11 @@
+{
+  "imported_at": "2026-05-29T11:04:21.888518",
+  "target_url": "http://localhost:8069",
+  "target_db": "america",
+  "dry_run": false,
+  "created": 0,
+  "skipped": 21404,
+  "errors": 0,
+  "images_uploaded": 577,
+  "error_details": []
+}

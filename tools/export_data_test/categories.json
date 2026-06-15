@@ -1,0 +1,35 @@
+[
+  {
+    "complete_name": "All",
+    "name": "All",
+    "parent_id": false,
+    "id": 1
+  },
+  {
+    "complete_name": "All / Saleable",
+    "name": "Saleable",
+    "parent_id": [
+      1,
+      "All"
+    ],
+    "id": 2
+  },
+  {
+    "complete_name": "All / Expenses",
+    "name": "Expenses",
+    "parent_id": [
+      1,
+      "All"
+    ],
+    "id": 3
+  },
+  {
+    "complete_name": "All / Saleable / PoS",
+    "name": "PoS",
+    "parent_id": [
+      2,
+      "All / Saleable"
+    ],
+    "id": 4
+  }
+]

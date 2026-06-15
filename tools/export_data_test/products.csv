@@ -1,0 +1,6 @@
+id,name,default_code,barcode,description,description_sale,description_purchase,list_price,standard_price,categ_id,categ_name,type,active,sale_ok,purchase_ok,weight,volume,uom_id,uom_name,uom_po_id,uom_po_name
+1,Tips,TIPS,,,,,1.0,0.0,4,All / Saleable / PoS,consu,False,True,True,0.0,0.0,1,Unit(s),1,Unit(s)
+2,Miscellaneous,MISC,,,,,18.0,0.0,4,All / Saleable / PoS,consu,False,True,True,0.0,0.0,1,Unit(s),1,Unit(s)
+163,1001 POTE DE CACHUP 2PC,1001,,,,,40.0,0.0,1,All,consu,False,True,True,0.0,0.0,1,Unit(s),1,Unit(s)
+164,1002 POTE DE CACHUP 3PC,1002,,,,,75.0,0.0,1,All,consu,False,True,True,0.0,0.0,1,Unit(s),1,Unit(s)
+165,1003 EMBUDO PLASTICO 3PC,1003,,,,,50.0,0.0,1,All,consu,False,True,True,0.0,0.0,1,Unit(s),1,Unit(s)
