@@ -23,6 +23,7 @@
 | **`l10n_do_dgii_rnc_local`** *(custom)* | Redirige `l10n_do_dgii_rnc` al microservicio Docker local en lugar de consultoriahenca.com |
 | **`l10n_do_partner_statement`** *(custom)* | Estado de cuenta por socio con columna NCF (alternativa community a `l10n_do_accounting_reports`) |
 | **`pos_online_payment_fix`** *(custom)* | Parche a bug en `pos_online_payment._reconcile_account_move_lines` — `NoneType.items()` al cerrar sesión sin pagos online |
+| **`l10n_do_pos_whatsapp`** *(custom)* | Envío de recibos POS vía WhatsApp — genera PDF, lo adjunta y abre wa.me con enlace de descarga. Sin Meta API. Valida teléfonos RD (+1-809/829/849). Plantilla configurable en Ajustes. |
 | **`base_sparse_field`** *(custom stub)* | Stub de compatibilidad — `web_company_color` lo declara como dependencia pero en Odoo 18 los sparse fields son nativos del ORM |
 | `web_responsive` *(OCA/web)* | Layout responsivo para backend — compatible con pantallas móviles y tablets |
 | `web_dark_mode` *(OCA/web)* | Modo oscuro activable por usuario desde preferencias |
